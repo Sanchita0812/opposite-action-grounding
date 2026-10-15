@@ -1,10 +1,11 @@
 import csv
 import json
+import os
 import math
 from collections import Counter
 from pathlib import Path
 
-DATA = Path("C:/Users/eziop/tr_data")
+DATA = Path(os.environ["TR_DATA"])
 OUT = Path(__file__).parent / "out"
 OUT.mkdir(exist_ok=True)
 MATCH_IOU = 0.5

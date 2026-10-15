@@ -3,8 +3,7 @@ import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent / "molab"))
-from decline_rule import ANSWERED, classify, iou  # noqa: E402
+from decline_rule import ANSWERED, classify, iou
 
 ROUND4_SIZE = "--round4_frame_size" in sys.argv
 if ROUND4_SIZE:

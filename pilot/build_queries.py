@@ -1,10 +1,11 @@
 import json
+import os
 import random
 import sys
 from collections import Counter
 from pathlib import Path
 
-DATA = Path("C:/Users/eziop/tr_data")
+DATA = Path(os.environ["TR_DATA"])
 PILOT = Path(__file__).parent
 VIDEO_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA / "charades_timelens/videos"
 OUT_FILE = sys.argv[2] if len(sys.argv) > 2 else "probe_queries.jsonl"

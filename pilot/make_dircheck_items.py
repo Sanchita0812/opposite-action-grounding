@@ -3,8 +3,7 @@ import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent / "molab"))
-from decline_rule import ANSWERED, classify  # noqa: E402
+from decline_rule import ANSWERED, classify
 
 WORDING = "--mixed_by_wording" in sys.argv
 if WORDING:

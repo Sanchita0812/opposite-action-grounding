@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 import math
 import random
 import re
@@ -9,7 +10,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DATA = Path("C:/Users/eziop/tr_data")
+DATA = Path(os.environ["TR_DATA"])
 CHARADES = DATA / "charades_labels/Charades"
 OUT = DATA / "pilot_outputs/2026-10-07"
 OUT.mkdir(parents=True, exist_ok=True)
