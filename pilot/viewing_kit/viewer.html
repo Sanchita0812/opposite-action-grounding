@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video viewing</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #16171a;
+    --panel: #1f2125;
+    --ink: #e6e6e3;
+    --muted: #9a9a96;
+    --line: #3a3c42;
+    --pick: #e6e6e3;
+    --warn: #f0a35e;
+    --stage: #000000;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px;
+           background: var(--panel); border-bottom: 1px solid var(--line); }
+  header strong { font-size: 16px; }
+  header .grow { flex: 1; }
+  .muted { color: var(--muted); }
+  .warn { color: var(--warn); }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  select, input, textarea { background: var(--bg); }
+  button { border: 1px solid var(--ink); background: var(--panel); padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  button.picked { background: var(--pick); color: var(--bg); }
+  #setup, #work { max-width: 1280px; margin: 0 auto; padding: 16px; }
+  #setup label { display: block; margin: 14px 0 4px; font-weight: 600; }
+  #setup .step { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; }
+  #work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); gap: 16px; }
+  @media (max-width: 860px) { #work { grid-template-columns: 1fr; } }
+  .stage { background: var(--stage); border-radius: 6px; overflow: hidden; }
+  video { display: block; width: 100%; max-height: 70vh; background: var(--stage); }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .sentence { font-size: 21px; line-height: 1.35; margin: 4px 0 14px; }
+  .answers { display: flex; gap: 8px; margin-bottom: 12px; }
+  .answers button { flex: 1; padding: 10px 0; font-weight: 600; }
+  .span { display: grid; grid-template-columns: auto 90px auto; gap: 6px 8px; align-items: center; margin-bottom: 12px; }
+  .span input { width: 90px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; }
+  textarea { width: 100%; min-height: 64px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; resize: vertical; }
+  .nav { display: flex; gap: 8px; margin-top: 12px; }
+  .nav button { flex: 1; }
+  #grid { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 14px; }
+  #grid span { width: 14px; height: 14px; border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
+  #grid span.done { background: var(--ink); border-color: var(--ink); }
+  #grid span.half { background: repeating-linear-gradient(45deg, var(--ink) 0 2px, transparent 2px 5px); }
+  #grid span.here { outline: 2px solid var(--warn); outline-offset: 1px; }
+  details { margin-top: 14px; }
+  details li { margin: 4px 0; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; font-size: 12px; background: var(--panel); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Does this action happen in the video?</strong>
+  <span id="who" class="muted"></span>
+  <span class="grow"></span>
+  <span id="progress" class="muted"></span>
+  <button id="download" disabled>Download answers file</button>
+</header>
+
+<main id="setup">
+  <div class="step">
+    <label for="itemsFile">1. Your item list (items_yourname.csv, practice_items.csv or third_items_yourname.csv)</label>
+    <input type="file" id="itemsFile" accept=".csv">
+    <div id="itemsInfo" class="muted"></div>
+  </div>
+  <div class="step">
+    <label for="viewer">2. Your name</label>
+    <select id="viewer">
+      <option value="">choose</option>
+      <option>viewer1</option>
+      <option>viewer2</option>
+      <option>viewer3</option>
+    </select>
+  </div>
+  <div class="step">
+    <label for="videoDir">3. The folder of videos you extracted (the folder called "charades")</label>
+    <input type="file" id="videoDir" webkitdirectory multiple>
+    <div id="videoInfo" class="muted"></div>
+  </div>
+  <div class="step">
+    <label for="resumeFile">4. Only if you are continuing on another computer or after clearing the browser: your last answers file</label>
+    <input type="file" id="resumeFile" accept=".csv">
+    <div id="resumeInfo" class="muted"></div>
+  </div>
+  <button id="begin" disabled>Start</button>
+  <p class="muted">Your answers are kept in this browser as you go. Download the answers file at the end of every sitting as a backup. Share the final file as described in the instructions.</p>
+</main>
+
+<main id="work" class="hidden">
+  <section>
+    <div class="stage"><video id="video" controls preload="auto"></video></div>
+    <div class="controls">
+      <button id="back1" title="Left arrow">1 s back</button>
+      <button id="fwd1" title="Right arrow">1 s forward</button>
+      <button id="slow" title="H">Half speed: off</button>
+      <button id="replay">Replay last 3 s at half speed</button>
+      <span id="clock" class="muted"></span>
+    </div>
+    <details>
+      <summary><strong>The rules</strong> (open any time)</summary>
+      <ul>
+        <li>Watch the whole video at normal speed. Rewatch any part as often as you like.</li>
+        <li><strong>Yes</strong> if the action happens to that object anywhere in the video. Give a rough start and end.</li>
+        <li><strong>No</strong> if it does not happen. A different action on the same object is a no: closing is not opening, putting down is not picking up.</li>
+        <li><strong>Can't tell</strong> only when the place where the action would happen is hidden, off screen or too dark for the whole time it could happen. A person half out of frame whose hands you can see is judged, not "can't tell".</li>
+        <li>Judge only the action and its object. Every other detail is ignored for the answer: who does it (he or she, clothes), how (which hand, both hands) and where (which room, closet or shelf). If the action happens to that object, answer Yes even when such a detail is wrong, and write the wrong detail in the reason box.</li>
+        <li>"Taking out" or "picking up" means you see the thing come out of somewhere or leave a surface. Lifting something already in the hand does not count.</li>
+        <li>For take or put, open or close, sit or stand: replay the moment slowly (<kbd>H</kbd>, or the replay button) and check which way it goes.</li>
+        <li>Object names are loose (a blanket may be a towel, dishes may be a food box). Answer by the action and note the doubt.</li>
+        <li>Do not look up the video or its labels anywhere, and do not discuss items with the others until everyone has sent their file.</li>
+      </ul>
+      <p class="muted">Keys: <kbd>Y</kbd> <kbd>N</kbd> <kbd>C</kbd> answer · <kbd>S</kbd> <kbd>E</kbd> set start or end to the video's time · <kbd>Space</kbd> play or pause · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> 1 s back or forward · <kbd>H</kbd> half speed · <kbd>Shift</kbd>+<kbd>&rarr;</kbd> next item · <kbd>Shift</kbd>+<kbd>&larr;</kbd> previous item. Keys do nothing while you are typing in a box.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="muted" id="itemLabel"></div>
+    <div class="sentence" id="sentence"></div>
+    <div class="answers">
+      <button data-answer="yes">Yes</button>
+      <button data-answer="no">No</button>
+      <button data-answer="cant_tell">Can't tell</button>
+    </div>
+    <div class="span" id="spanBox">
+      <span>Start (s)</span><input id="start" type="number" step="0.1" min="0"><button id="markStart">Set to now</button>
+      <span>End (s)</span><input id="end" type="number" step="0.1" min="0"><button id="markEnd">Set to now</button>
+    </div>
+    <textarea id="reason" placeholder="What did you see? One line is enough."></textarea>
+    <div id="itemWarn" class="warn"></div>
+    <div class="nav">
+      <button id="prev">Previous</button>
+      <button id="nextOpen">Next unfinished</button>
+      <button id="next">Next</button>
+    </div>
+    <div id="grid" title="Black: finished. Striped: answered yes without a start and end."></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let items = [], videos = new Map(), answers = {}, idx = 0, itemsName = "", objectUrl = null;
+
+function parseCSV(text) {
+  const rows = []; let row = [], field = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(field); field = ""; }
+    else if (ch === "\n") { row.push(field.replace(/\r$/, "")); rows.push(row); row = []; field = ""; }
+    else field += ch;
+  }
+  if (field !== "" || row.length) { row.push(field.replace(/\r$/, "")); rows.push(row); }
+  const head = rows.shift();
+  return rows.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((h, j) => [h, r[j] ?? ""])));
+}
+const csvField = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+
+function storeKey() { return `tr-viewing:${itemsName}:${$("viewer").value}`; }
+function save() { try { localStorage.setItem(storeKey(), JSON.stringify(answers)); } catch (e) { /* private window: the download is the copy */ } }
+function load() { try { return JSON.parse(localStorage.getItem(storeKey()) || "{}"); } catch (e) { return {}; } }
+
+function outName() {
+  const v = $("viewer").value;
+  if (itemsName.startsWith("third_items_")) return `third_answers_${v}.csv`;
+  if (itemsName.startsWith("items_")) return `answers_${v}.csv`;
+  return `practice_answers_${v}.csv`;
+}
+
+function finished(a) {
+  if (!a || !a.answer) return false;
+  if (a.answer !== "yes") return true;
+  return a.start !== "" && a.end !== "" && Number(a.start) <= Number(a.end);
+}
+
+function checkSetup() {
+  const missing = items.filter(x => !videos.has(x.video));
+  if (items.length && videos.size) {
+    $("videoInfo").innerHTML = missing.length
+      ? `<span class="warn">${missing.length} of your videos are not in this folder, e.g. ${missing.slice(0, 3).map(x => x.video).join(", ")}. Check that you extracted with your own list.</span>`
+      : `All videos found for your ${items.length} items.`;
+  }
+  $("begin").disabled = !(items.length && $("viewer").value && videos.size && !missing.length);
+}
+
+$("itemsFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  itemsName = f.name.replace(/\.csv$/i, "");
+  items = parseCSV(await f.text());
+  const bad = items.filter(x => !x.item || !x.video || !x.sentence);
+  $("itemsInfo").innerHTML = bad.length ? `<span class="warn">${bad.length} rows are missing a field; is this the right file?</span>` : `${items.length} items.`;
+  if (bad.length) items = [];
+  const m = itemsName.match(/items_(\w+)$/);
+  if (m && [...$("viewer").options].some(o => o.value === m[1])) $("viewer").value = m[1];
+  checkSetup();
+};
+$("viewer").onchange = checkSetup;
+$("videoDir").onchange = e => {
+  videos = new Map([...e.target.files].filter(f => /\.mp4$/i.test(f.name)).map(f => [f.name, f]));
+  $("videoInfo").textContent = `${videos.size} videos in the folder.`;
+  checkSetup();
+};
+$("resumeFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rows = parseCSV(await f.text());
+  const known = new Set(items.map(x => x.item));
+  const mine = rows.filter(r => known.has(r.item) && r.viewer === $("viewer").value);
+  for (const r of mine) answers[r.item] = { answer: r.answer, start: r.start, end: r.end, reason: r.reason, seconds: Number(r.seconds) || 0 };
+  $("resumeInfo").textContent = `${mine.length} answers read from the file.` + (mine.length < rows.length ? ` ${rows.length - mine.length} rows did not match this item list or name and were skipped.` : "");
+};
+
+$("begin").onclick = () => {
+  answers = Object.assign(load(), answers);
+  $("setup").classList.add("hidden");
+  $("work").classList.remove("hidden");
+  $("who").textContent = `${$("viewer").value} · ${itemsName}`;
+  $("download").disabled = false;
+  const open = items.findIndex(x => !finished(answers[x.item]));
+  show(open === -1 ? 0 : open);
+};
+
+function current() { return answers[items[idx].item] ||= { answer: "", start: "", end: "", reason: "", seconds: 0 }; }
+
+function show(i) {
+  idx = Math.max(0, Math.min(items.length - 1, i));
+  const x = items[idx], a = current();
+  if (objectUrl) URL.revokeObjectURL(objectUrl);
+  objectUrl = URL.createObjectURL(videos.get(x.video));
+  const v = $("video"); v.src = objectUrl; v.playbackRate = slow ? 0.5 : 1;
+  $("itemLabel").textContent = `Item ${x.item} · ${idx + 1} of ${items.length}`;
+  $("sentence").textContent = x.sentence;
+  $("start").value = a.start; $("end").value = a.end; $("reason").value = a.reason;
+  render();
+}
+
+function render() {
+  const a = current();
+  document.querySelectorAll("[data-answer]").forEach(b => b.classList.toggle("picked", b.dataset.answer === a.answer));
+  $("spanBox").style.opacity = a.answer === "yes" ? 1 : 0.35;
+  $("itemWarn").textContent = a.answer === "yes" && !finished(a) ? "A yes needs a start and an end, start before end." : "";
+  const done = items.filter(x => finished(answers[x.item])).length;
+  $("progress").textContent = `${done} of ${items.length} finished`;
+  const grid = $("grid");
+  if (grid.children.length !== items.length) grid.innerHTML = items.map((_, i) => `<span data-i="${i}"></span>`).join("");
+  [...grid.children].forEach((s, i) => {
+    const b = answers[items[i].item];
+    s.className = (finished(b) ? "done" : b && b.answer ? "half" : "") + (i === idx ? " here" : "");
+    s.title = `${items[i].item}`;
+  });
+}
+
+function setAnswer(ans) { current().answer = ans; save(); render(); }
+function mark(which) {
+  const t = $("video").currentTime.toFixed(1);
+  $(which).value = t; current()[which] = t;
+  if (!current().answer) current().answer = "yes";
+  save(); render();
+}
+
+document.querySelectorAll("[data-answer]").forEach(b => b.onclick = () => setAnswer(b.dataset.answer));
+$("start").oninput = e => { current().start = e.target.value; save(); render(); };
+$("end").oninput = e => { current().end = e.target.value; save(); render(); };
+$("reason").oninput = e => { current().reason = e.target.value; save(); };
+$("markStart").onclick = () => mark("start");
+$("markEnd").onclick = () => mark("end");
+$("prev").onclick = () => show(idx - 1);
+$("next").onclick = () => show(idx + 1);
+$("nextOpen").onclick = () => {
+  const order = [...items.keys()].map(k => (idx + 1 + k) % items.length);
+  const j = order.find(k => !finished(answers[items[k].item]));
+  if (j !== undefined) show(j);
+};
+$("grid").onclick = e => { if (e.target.dataset.i) show(Number(e.target.dataset.i)); };
+
+let slow = false;
+function toggleSlow() { slow = !slow; $("video").playbackRate = slow ? 0.5 : 1; $("slow").textContent = `Half speed: ${slow ? "on" : "off"}`; }
+$("slow").onclick = toggleSlow;
+$("back1").onclick = () => { $("video").currentTime -= 1; };
+$("fwd1").onclick = () => { $("video").currentTime += 1; };
+$("replay").onclick = () => {
+  const v = $("video"); v.currentTime = Math.max(0, v.currentTime - 3);
+  if (!slow) toggleSlow();
+  v.play();
+};
+$("video").ontimeupdate = () => { const v = $("video"); $("clock").textContent = `${v.currentTime.toFixed(1)} s of ${(v.duration || 0).toFixed(1)} s`; };
+
+setInterval(() => {
+  if (!$("work").classList.contains("hidden") && document.visibilityState === "visible" && document.hasFocus()) {
+    current().seconds = (current().seconds || 0) + 1;
+    if (current().seconds % 10 === 0) save();
+  }
+}, 1000);
+
+document.addEventListener("keydown", e => {
+  if ($("work").classList.contains("hidden")) return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  const v = $("video"), k = e.key.toLowerCase();
+  if (e.shiftKey && e.key === "ArrowRight") { show(idx + 1); e.preventDefault(); return; }
+  if (e.shiftKey && e.key === "ArrowLeft") { show(idx - 1); e.preventDefault(); return; }
+  if (e.key === "ArrowLeft") { v.currentTime -= 1; e.preventDefault(); }
+  else if (e.key === "ArrowRight") { v.currentTime += 1; e.preventDefault(); }
+  else if (e.key === " ") { v.paused ? v.play() : v.pause(); e.preventDefault(); }
+  else if (k === "y") setAnswer("yes");
+  else if (k === "n") setAnswer("no");
+  else if (k === "c") setAnswer("cant_tell");
+  else if (k === "s") mark("start");
+  else if (k === "e") mark("end");
+  else if (k === "h") toggleSlow();
+});
+
+$("download").onclick = () => {
+  const v = $("viewer").value;
+  const lines = [["item", "viewer", "answer", "start", "end", "reason", "seconds"].join(",")];
+  for (const x of items) {
+    const a = answers[x.item];
+    if (!a || !a.answer) continue;
+    const span = a.answer === "yes" ? [a.start, a.end] : ["", ""];
+    lines.push([x.item, v, a.answer, ...span, a.reason, a.seconds || 0].map(csvField).join(","));
+  }
+  const open = items.length - items.filter(x => finished(answers[x.item])).length;
+  if (open && !confirm(`${open} items are not finished yet. Download what you have so far?`)) return;
+  const blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+  const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: outName() });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+window.addEventListener("beforeunload", save);
+</script>
+</body>
+</html>

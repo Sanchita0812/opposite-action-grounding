@@ -13,7 +13,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline, make_union
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-OUT = Path(os.environ["TR_DATA"]) / "pilot_outputs/2026-10-09/text_only_scores.json"
+OUT = Path(os.environ["TR_DATA"], "pilot_outputs/2026-10-09/text_only_scores.json")
 
 
 def items(path):

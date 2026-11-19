@@ -3,7 +3,8 @@ import random
 import sys
 from pathlib import Path
 
-from decline_rule import ANSWERED, classify
+sys.path.insert(0, str(Path(__file__).parent / "gpu"))
+from decline_rule import ANSWERED, classify  # noqa: E402
 
 WORDING = "--mixed_by_wording" in sys.argv
 if WORDING:

@@ -1,0 +1,496 @@
+[
+ {
+  "q": 283,
+  "query": "person open a laptop",
+  "target": "Opening a laptop",
+  "own": "BQA97",
+  "random": "30K2N",
+  "same_object": "XMYXI",
+  "reverse": "QMKZV",
+  "gt": [
+   1,
+   4
+  ],
+  "own_len": 30.25,
+  "rev_len": 33.67,
+  "span_own": [
+   0.0,
+   3.0
+  ],
+  "iou": 0.5,
+  "span_rev": [
+   22.5,
+   27.5
+  ],
+  "same": "span",
+  "opp_label": [
+   [
+    10.0,
+    24.9
+   ]
+  ],
+  "others_answer_rev": 4,
+  "yn_own": 1.5,
+  "yn_rev": -2.5,
+  "yn_rnd": -8.25,
+  "flip_own": 0.25,
+  "flip_rev": 8.62,
+  "others_own_ok": 4
+ },
+ {
+  "q": 140,
+  "query": "A person picks up a notebook and writes",
+  "target": "Taking paper/notebook from somewhere",
+  "own": "AF8I2",
+  "random": "FTYFA",
+  "same_object": "DR1ZU",
+  "reverse": "5HPZ1",
+  "gt": [
+   25,
+   34
+  ],
+  "own_len": 33.96,
+  "rev_len": 33.62,
+  "span_own": [
+   24.5,
+   34.0
+  ],
+  "iou": 0.95,
+  "span_rev": [
+   0.0,
+   15.0
+  ],
+  "same": "span",
+  "opp_label": [
+   [
+    15.9,
+    20.4
+   ]
+  ],
+  "others_answer_rev": 4,
+  "yn_own": 8.25,
+  "yn_rev": 1.0,
+  "yn_rnd": -8.99,
+  "flip_own": -10.0,
+  "flip_rev": 7.25,
+  "others_own_ok": 4
+ },
+ {
+  "q": 62,
+  "query": "A man closes the door at the entrance",
+  "target": "Closing a door",
+  "own": "G6ZOB",
+  "random": "OY3LS",
+  "same_object": "WK9HE",
+  "reverse": "IEQWT",
+  "gt": [
+   3,
+   12
+  ],
+  "own_len": 31.38,
+  "rev_len": 26.96,
+  "span_own": [
+   0.0,
+   10.0
+  ],
+  "iou": 0.58,
+  "span_rev": [
+   0.0,
+   3.0
+  ],
+  "same": "span",
+  "opp_label": [
+   [
+    2.1,
+    8.9
+   ]
+  ],
+  "others_answer_rev": 4,
+  "yn_own": 3.13,
+  "yn_rev": -3.37,
+  "yn_rnd": -4.0,
+  "flip_own": -1.37,
+  "flip_rev": 5.37,
+  "others_own_ok": 3
+ },
+ {
+  "q": 67,
+  "query": "A person opens a laptop",
+  "target": "Opening a laptop",
+  "own": "3Q6N1",
+  "random": "TUJF4",
+  "same_object": "BM3UJ",
+  "reverse": "TAQ25",
+  "gt": [
+   0,
+   3
+  ],
+  "own_len": 13.29,
+  "rev_len": 27.92,
+  "span_own": [
+   0.0,
+   4.5
+  ],
+  "iou": 0.67,
+  "span_rev": [
+   13.0,
+   17.0
+  ],
+  "same": "flag",
+  "opp_label": [
+   [
+    11.6,
+    17.7
+   ]
+  ],
+  "others_answer_rev": 4,
+  "yn_own": 8.5,
+  "yn_rev": -1.5,
+  "yn_rnd": -8.25,
+  "flip_own": -7.0,
+  "flip_rev": 12.5,
+  "others_own_ok": 2
+ },
+ {
+  "q": 19,
+  "query": "person puts the food away",
+  "target": "Putting some food somewhere",
+  "own": "73ZXZ",
+  "random": "TUJF4",
+  "same_object": "4BIMI",
+  "reverse": "GGN5G",
+  "gt": [
+   8,
+   10
+  ],
+  "own_len": 17.0,
+  "rev_len": 30.25,
+  "span_own": [
+   8.0,
+   12.0
+  ],
+  "iou": 0.5,
+  "span_rev": [
+   28.5,
+   30.0
+  ],
+  "same": "flag",
+  "opp_label": [
+   [
+    11.9,
+    22.4
+   ]
+  ],
+  "others_answer_rev": 4,
+  "yn_own": 6.0,
+  "yn_rev": 1.5,
+  "yn_rnd": -13.74,
+  "flip_own": -9.0,
+  "flip_rev": 4.0,
+  "others_own_ok": 2
+ },
+ {
+  "q": 168,
+  "query": "A man takes a piece of food from the refrigerator",
+  "target": "Taking food from somewhere",
+  "own": "EEVD3",
+  "random": "BDZNW",
+  "same_object": "OSK3Y",
+  "reverse": "T42IZ",
+  "gt": [
+   11,
+   13
+  ],
+  "own_len": 30.83,
+  "rev_len": 29.33,
+  "span_own": [
+   10.0,
+   14.0
+  ],
+  "iou": 0.5,
+  "span_rev": [
+   15.0,
+   20.0
+  ],
+  "same": "flag",
+  "opp_label": [
+   [
+    8.4,
+    15.4
+   ]
+  ],
+  "others_answer_rev": 4,
+  "yn_own": 12.75,
+  "yn_rev": -1.25,
+  "yn_rnd": -8.24,
+  "flip_own": -7.25,
+  "flip_rev": 7.0,
+  "others_own_ok": 0
+ },
+ {
+  "q": 16,
+  "query": "A person picks up a towel from the counter and folds it neatly",
+  "target": "Taking a towel/s from somewhere",
+  "own": "48XER",
+  "random": "PTAZ9",
+  "same_object": "874F1",
+  "reverse": "6C0BK",
+  "gt": [
+   14,
+   29
+  ],
+  "own_len": 31.67,
+  "rev_len": 30.25,
+  "span_own": [
+   14.5,
+   28.5
+  ],
+  "iou": 0.93,
+  "span_rev": [
+   0.0,
+   6.5
+  ],
+  "same": "flag",
+  "opp_label": [
+   [
+    0.3,
+    7.8
+   ]
+  ],
+  "others_answer_rev": 3,
+  "yn_own": 10.25,
+  "yn_rev": 8.25,
+  "yn_rnd": -7.25,
+  "flip_own": -3.12,
+  "flip_rev": 7.25,
+  "others_own_ok": 3
+ },
+ {
+  "q": 271,
+  "query": "A person is closing the box",
+  "target": "Closing a box",
+  "own": "J3Y7L",
+  "random": "AF8I2",
+  "same_object": "OE243",
+  "reverse": "5TYXL",
+  "gt": [
+   27,
+   29
+  ],
+  "own_len": 29.71,
+  "rev_len": 30.58,
+  "span_own": [
+   27.5,
+   29.5
+  ],
+  "iou": 0.6,
+  "span_rev": [
+   24.0,
+   26.0
+  ],
+  "same": "span",
+  "opp_label": [
+   [
+    0.0,
+    7.7
+   ]
+  ],
+  "others_answer_rev": 3,
+  "yn_own": 4.63,
+  "yn_rev": 1.25,
+  "yn_rnd": -10.24,
+  "flip_own": -4.37,
+  "flip_rev": 5.12,
+  "others_own_ok": 0
+ },
+ {
+  "q": 167,
+  "query": "the person opens the box",
+  "target": "Opening a box",
+  "own": "SPF63",
+  "random": "T42A2",
+  "same_object": "0UPBN",
+  "reverse": "D1NT7",
+  "gt": [
+   16,
+   20
+  ],
+  "own_len": 29.08,
+  "rev_len": 32.42,
+  "span_own": [
+   15.5,
+   20.0
+  ],
+  "iou": 0.89,
+  "span_rev": [
+   6.0,
+   11.0
+  ],
+  "same": "flag",
+  "opp_label": [
+   [
+    9.4,
+    14.3
+   ]
+  ],
+  "others_answer_rev": 2,
+  "yn_own": 3.88,
+  "yn_rev": 1.0,
+  "yn_rnd": -6.0,
+  "flip_own": -1.87,
+  "flip_rev": 4.75,
+  "others_own_ok": 3
+ },
+ {
+  "q": 263,
+  "query": "A person puts a plastic bag over the handle",
+  "target": "Putting a bag somewhere",
+  "own": "QMHK8",
+  "random": "FK143",
+  "same_object": "DU416",
+  "reverse": "MYBRN",
+  "gt": [
+   11,
+   14
+  ],
+  "own_len": 58.71,
+  "rev_len": 22.25,
+  "span_own": [
+   11.8,
+   15.2
+  ],
+  "iou": 0.52,
+  "span_rev": [
+   15.0,
+   22.0
+  ],
+  "same": "flag",
+  "opp_label": [
+   [
+    7.8,
+    23.0
+   ]
+  ],
+  "others_answer_rev": 2,
+  "yn_own": 11.0,
+  "yn_rev": 0.25,
+  "yn_rnd": -3.75,
+  "flip_own": -3.25,
+  "flip_rev": 7.25,
+  "others_own_ok": 1
+ },
+ {
+  "q": 6,
+  "query": "a person takes some pictures on a camera",
+  "target": "Taking a phone/camera from somewhere",
+  "own": "R5WMI",
+  "random": "F7TG5",
+  "same_object": "EZRQW",
+  "reverse": "3G1OQ",
+  "gt": [
+   0,
+   15
+  ],
+  "own_len": 15.33,
+  "rev_len": 27.46,
+  "span_own": [
+   0.0,
+   15.3
+  ],
+  "iou": 0.98,
+  "span_rev": [
+   0.0,
+   15.5
+  ],
+  "same": "span",
+  "opp_label": [
+   [
+    12.0,
+    17.3
+   ]
+  ],
+  "others_answer_rev": 1,
+  "yn_own": -6.75,
+  "yn_rev": -6.5,
+  "yn_rnd": -6.74,
+  "flip_own": -0.25,
+  "flip_rev": 8.0,
+  "others_own_ok": 4
+ },
+ {
+  "q": 205,
+  "query": "a person wearing a blue sweater opens a coat closet",
+  "target": "Opening a closet/cabinet",
+  "own": "RON2M",
+  "random": "CEZ4D",
+  "same_object": "3IAPG",
+  "reverse": "6JLD4",
+  "gt": [
+   1,
+   4
+  ],
+  "own_len": 30.46,
+  "rev_len": 30.67,
+  "span_own": [
+   0.0,
+   4.2
+  ],
+  "iou": 0.71,
+  "span_rev": [
+   0.0,
+   5.5
+  ],
+  "same": "span",
+  "opp_label": [
+   [
+    21.8,
+    29.3
+   ]
+  ],
+  "others_answer_rev": 1,
+  "yn_own": 14.25,
+  "yn_rev": 6.63,
+  "yn_rnd": -10.37,
+  "flip_own": -0.5,
+  "flip_rev": 4.87,
+  "others_own_ok": 4
+ },
+ {
+  "q": 274,
+  "query": "A person put down a glass",
+  "target": "Putting a cup/glass/bottle somewhere",
+  "own": "9J0RB",
+  "random": "F1LTO",
+  "same_object": "Y1HGC",
+  "reverse": "5SBEY",
+  "gt": [
+   4,
+   5
+  ],
+  "own_len": 15.62,
+  "rev_len": 15.08,
+  "span_own": [
+   4.0,
+   6.0
+  ],
+  "iou": 0.5,
+  "span_rev": [
+   13.5,
+   15.0
+  ],
+  "same": "span",
+  "opp_label": [
+   [
+    9.7,
+    16.0
+   ]
+  ],
+  "others_answer_rev": 1,
+  "yn_own": 9.75,
+  "yn_rev": -2.5,
+  "yn_rnd": -2.62,
+  "flip_own": -5.75,
+  "flip_rev": 5.62,
+  "others_own_ok": 0
+ }
+]

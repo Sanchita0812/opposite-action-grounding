@@ -3,7 +3,8 @@ import random
 import sys
 from pathlib import Path
 
-from decline_rule import ANSWERED, classify, iou
+sys.path.insert(0, str(Path(__file__).parent / "gpu"))
+from decline_rule import ANSWERED, classify, iou  # noqa: E402
 
 ROUND4_SIZE = "--round4_frame_size" in sys.argv
 if ROUND4_SIZE:

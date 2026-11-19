@@ -83,6 +83,8 @@ def parse_query(query):  # TimeLens's timelens_data.parse_query, so keys match t
 
 
 bench_path, charades, video_list, out = (Path(a) for a in sys.argv[1:5])
+# Optional fifth argument: the folder of an earlier build whose queries and (query, video) items are left out.
+exclude = Path(sys.argv[5]) if len(sys.argv) > 5 else None
 out.mkdir(parents=True, exist_ok=True)
 classes, obj_of, verb_of, obj_name, verb_name = {}, {}, {}, {}, {}
 for line in (charades / "Charades_v1_classes.txt").read_text(encoding="utf-8").splitlines():
@@ -167,6 +169,21 @@ for vid in sorted(bench):
                      "n_candidates": {t: len(us) for t, us in tiers.items()}})
 print(f"queries kept: {len(kept)}; dropped: {dict(reasons)}")
 print("negatives available:", {t: sum(k["negatives"][t] is not None for k in kept) for t in ("random", "same_object", "reverse")})
+
+if exclude:
+    old = json.loads((exclude / "vneg_anno.json").read_text(encoding="utf-8"))
+    old_map = json.loads((exclude / "vneg_map.json").read_text(encoding="utf-8"))
+    old_queries = {(s["video"][:-4], s["query_text"], tuple(s["timestamp"])) for s in old}
+    old_items = {(old[int(key.split(":")[0])]["query_text"], shown[:-4]) for key, shown in old_map.items()}
+
+    def seen(k):
+        shown = [k["vid"]] + [u for u in k["negatives"].values() if u]
+        return (k["vid"], k["query"], tuple(k["span"])) in old_queries or any((k["query"], u) in old_items for u in shown)
+
+    n_before = len(kept)
+    kept = [k for k in kept if not seen(k)]
+    print(f"left out {n_before - len(kept)} queries that are in {exclude} or repeat one of its (query, video) items; "
+          f"{len(kept)} remain")
 
 # Keep every query with a reverse negative, then fill with same_object ones, up to MAX_QUERIES.
 with_rev = [k for k in kept if k["negatives"]["reverse"]]
