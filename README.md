@@ -4,7 +4,7 @@ Research code for refusal in video temporal grounding: when a model is asked to 
 that is not in the video, does it say so, and does that decision follow what the model itself
 sees?
 
-Satwik Sai Prakash Sahoo, Bibhor Puhan and Shubhankar Mahanta.
+Bibhor Puhan, Sanchita Kiran, Shubhankar Mahanta, Satwik Sai Prakash Sahoo
 
 ## Branches
 
