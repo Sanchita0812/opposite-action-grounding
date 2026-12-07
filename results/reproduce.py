@@ -74,6 +74,7 @@ def plot_gaps(path):
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.spines["bottom"].set_color("#adb7be")
     ax.tick_params(axis="both", length=0, pad=5)
+    path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=160, facecolor="white")
     plt.close(fig)
 
