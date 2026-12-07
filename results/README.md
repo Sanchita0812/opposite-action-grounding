@@ -21,11 +21,13 @@ These are the Qwen entries in the yes/no and reversed columns of Table 2. Both c
 
 [charades_test.csv](data/charades_test.csv) transcribes all nine rows of Table 1, including both alternate prompts and the descriptive RaTSG result. Percentages cover 450 originals, 450 unrelated videos, 342 same-object videos and 295 opposite-action videos. The paired gap compares unrelated and opposite-action flag rates within the 295 queries that have both. The paper estimated its 95% intervals with 2,000 bootstrap samples clustered by original video. The final four columns give the viewing analysis where the paper reports one. Blank fields correspond to dashes in the table.
 
+The Qwen2.5-VL base comparison was post hoc. The primary Qwen3-VL row uses the two-sentence prompt. The PerceptionLM prompt was selected on development, and its 123 bare `n` outputs count as unreadable. RaTSG uses pre-extracted video features and was trained on longer spans (about 7 seconds versus 2–3 seconds in this test).
+
 To draw the seven grounders with their reported intervals, install Matplotlib in your Python environment and run from the repository root.
 
 ```sh
 python -m pip install matplotlib==3.10.8
-python results/reproduce.py --plot results/paired-gap.png
+python results/reproduce.py --plot build/figures/paired-gap.png
 ```
 
 ![Paired detection gaps in percentage points. Across the six vision-language grounders the estimates range from 26.8 to 43.4. RaTSG's descriptive estimate is 37.6.](paired-gap.png)
@@ -36,7 +38,7 @@ Run these commands from the repository root in a Python 3.12 environment. The pl
 
 ```sh
 python -m pip install -r results/requirements-figures.txt
-python results/paper_figures.py ../paper-figures
+python results/paper_figures.py build/figures
 ```
 
 | Figure | Output stem | Numerical input |
