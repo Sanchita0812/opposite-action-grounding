@@ -27,6 +27,10 @@ python results/reproduce.py
 | Reproduce the reported results | [Table 2 and Figures 3–5](results/) · [Numerical data](results/data/) |
 | Rerun the original experiments | [Environment and checkpoints](legacy/REPRODUCE.md) · [Experiment commands](legacy/) · [Human label-audit instructions](legacy/pilot/viewing_kit/) |
 
+## Citation
+
+If you use this work, please cite it using the metadata in [CITATION.cff](CITATION.cff).
+
 ## License
 
 This repository is released under [CC BY-NC 4.0](LICENSE) (Attribution-NonCommercial 4.0 International). Underlying third-party datasets and annotations (including Charades and TimeLens-Bench) remain subject to their original licenses.
