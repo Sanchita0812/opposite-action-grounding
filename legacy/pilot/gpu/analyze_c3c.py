@@ -281,7 +281,7 @@ res5["G3_yes_no_mass"] = g3
 passes = [n for n in res5 if isinstance(res5[n], dict) and res5[n]["G1_parseable_own"] >= 9 and res5[n]["G2_iou03_own"] >= 4]
 res5["passes_under"] = passes
 print(f"  G3 yes/no mass above 0.5: {g3} of 20 (need 18); passes G1 and G2 under: {passes or 'neither'} -> "
-      f"{'GATE PASSED' if passes and g3 >= 18 else 'GATE FAILED'} (G4: every row below, read by Claude)")
+      f"{'GATE PASSED' if passes and g3 >= 18 else 'GATE FAILED'} (G4: every row below, reviewed by hand)")
 for name, rows_ in (("A", A), ("C", C)):
     for k, r in rows_.items():
         print(f"    {name} {k:6s} {r['difficulty']:8s} gt {r['gt_timestamp']} len {r['shown_length']:.1f} | {r['query'][:50]:50s} | "

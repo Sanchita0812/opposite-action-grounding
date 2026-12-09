@@ -39,36 +39,34 @@ def group_header(ax, x, y, text):
 
 
 def plot_checks(out):
-    curves = pd.concat(
-        pd.read_csv(DATA / f"curves_{key}.dat", sep=" ").assign(reader=reader)
-        for key, reader in (("qwen25", "Qwen2.5-VL reader"), ("qwen3", "Qwen3-VL reader")))
+    readers = [(key, name) for key, name in (("qwen25", "Qwen2.5-VL"), ("qwen3", "Qwen3-VL"), ("plm", "PerceptionLM"))
+               if (DATA / f"curves_{key}.dat").exists()]
+    curves = pd.concat(pd.read_csv(DATA / f"curves_{key}.dat", sep=" ").assign(reader=name) for key, name in readers)
     long = curves[curves.fa <= 20].melt(id_vars=["reader", "fa"], var_name="check", value_name="caught")
     grid = sns.relplot(data=long, kind="line", x="fa", y="caught", col="reader", hue="check", style="check", size="check",
                        palette={"yesno": MUTE, "shuffled": MUTE, "reversal": INK},
                        dashes={"yesno": "", "shuffled": (2.2, 1.6), "reversal": ""},
-                       sizes={"yesno": 0.9, "shuffled": 0.9, "reversal": 1.6}, legend=False,
-                       height=1.75, aspect=COLUMN * 0.43 / 1.75)
+                       sizes={"yesno": 0.9, "shuffled": 0.9, "reversal": 1.6}, legend=False, height=1.75, aspect=0.6)
     grid.set_titles("{col_name}")
-    grid.set(xlim=(0, 20), ylim=(0, 75), xticks=[0, 5, 10, 15, 20], yticks=[0, 25, 50, 75])
-    grid.set_axis_labels("", "opposite-action videos caught (%)")
+    grid.set(xlim=(0, 20), ylim=(0, 100), xticks=[0, 10, 20], yticks=[0, 25, 50, 75, 100])
+    grid.set_axis_labels("", "opposite-action videos detected (%)")
     for ax in grid.axes.flat:
         ax.axvline(5, color=RULE, lw=0.6, ls=(0, (1, 1.5)), zorder=0)
         ax.yaxis.grid(True)
         ax.tick_params(colors=MUTE)
-    last = long[(long.reader == "Qwen3-VL reader") & (long.fa == 20)].set_index("check").caught
-    right = grid.axes.flat[-1]
-    for check, text, shift in (("reversal", "forwards vs.\nbackwards", 5), ("shuffled", "shuffled", 1), ("yesno", "yes/no", -6)):
-        right.annotate(text, (20, last[check]), xytext=(4, shift), textcoords="offset points", va="center", fontsize=6,
-                       color=INK if check == "reversal" else MUTE, linespacing=0.95, annotation_clip=False)
-    grid.figure.set_size_inches(COLUMN, 1.8)
-    grid.figure.subplots_adjust(left=0.115, right=0.80, top=0.90, bottom=0.205, wspace=0.12)
-    grid.figure.supxlabel("false alarms on the query's own video (%)", fontsize=6.5, x=0.4575, y=0.01)
+    handles = [plt.Line2D([], [], color=INK, lw=1.6), plt.Line2D([], [], color=MUTE, lw=0.9, ls=(0, (2.2, 1.6))),
+               plt.Line2D([], [], color=MUTE, lw=0.9)]
+    grid.figure.legend(handles, ["reversed frames", "shuffled frames", "yes/no check"], ncol=3, frameon=False,
+                       loc="lower center", bbox_to_anchor=(0.54, 0.9), handlelength=1.6, columnspacing=1.2, borderpad=0)
+    grid.figure.set_size_inches(COLUMN, 1.95)
+    grid.figure.subplots_adjust(left=0.115, right=0.985, top=0.80, bottom=0.19, wspace=0.12)
+    grid.figure.supxlabel("false alarms on original videos (%)", fontsize=6.5, x=0.55, y=0.01)
     save(grid.figure, out, "plot_checks")
 
 
 def plot_training(out):
     gains = pd.read_csv(DATA / "training.csv").set_index("item")
-    rows = {"llmedits": (1, "queries edited by a language model"), "ruleobject": (2.75, "object swapped"),
+    rows = {"llmedits": (1, "sentences edited by a language model"), "ruleobject": (2.75, "object swapped"),
             "ruleverb": (3.75, "verb swapped"), "ruleopposite": (4.75, "action flipped"),
             "realrandom": (6.5, "unrelated"), "realsame": (7.5, "same object"), "realopposite": (8.5, "opposite action")}
     assert set(rows) == set(gains.index), gains.index
@@ -80,10 +78,10 @@ def plot_training(out):
                     edgecolor=INK, linewidth=0.6)
     sns.scatterplot(data=gains.loc[["llmedits"]], x="gain", y="row", ax=ax, zorder=3, s=22, color=ANS, edgecolor="white",
                     linewidth=0.5)
-    for y, header in ((0.2, "its own benchmark"), (1.95, "our rule-made edits"), (5.7, "real videos, query fixed")):
+    for y, header in ((0.2, "RA-RFT's own benchmark"), (1.95, "sentences edited by rule"), (5.7, "real videos, sentence fixed")):
         group_header(ax, -1.07, y, header)
     ax.set(xlim=(-14, 20), ylim=(9.1, -0.25), xticks=[-10, 0, 10, 20], yticks=gains.row, ylabel="")
-    ax.set_xlabel("change in flag rate after refusal training (points)", loc="right")
+    ax.set_xlabel("RA-RFT minus its untrained base (points)", loc="right")
     ax.set_xticklabels(["−10", "0", "+10", "+20"])
     ax.set_yticklabels([rows[i][1] for i in gains.index])
     ax.tick_params(axis="y", length=0, pad=3)
@@ -95,9 +93,9 @@ def plot_training(out):
 
 def plot_scores(out):
     scores = pd.read_csv(DATA / "scores.csv")
-    scores["yes/no alone"] = -scores.yes_minus_no
-    scores["forwards vs. backwards"] = scores.backwards_minus_forwards
-    long = scores.melt(id_vars=["reader", "video"], value_vars=["yes/no alone", "forwards vs. backwards"],
+    scores["yes/no check"] = -scores.yes_minus_no
+    scores["reversed frames"] = scores.backwards_minus_forwards
+    long = scores.melt(id_vars=["reader", "video"], value_vars=["yes/no check", "reversed frames"],
                        var_name="check", value_name="score")
     grid = sns.displot(data=long, kind="kde", x="score", hue="video", row="reader", col="check", fill=True, alpha=0.35,
                        linewidth=0.9, common_norm=False, bw_adjust=0.8, palette={"own": TRU, "opposite": OPP},
@@ -112,7 +110,7 @@ def plot_scores(out):
         caught = 100 * np.mean(opposite > threshold)
         ax.axvline(threshold, color=INK, lw=0.6, ls=(0, (1, 1.5)))
         ax.text(0.97, 0.82, f"{caught:.0f}%", transform=ax.transAxes, ha="right", fontsize=7, color=INK)
-        ax.text(0.97, 0.66, "caught", transform=ax.transAxes, ha="right", fontsize=5.5, color=MUTE)
+        ax.text(0.97, 0.66, "detected", transform=ax.transAxes, ha="right", fontsize=5.5, color=MUTE)
         ax.set_yticks([])
         ax.tick_params(colors=MUTE)
     sns.despine(fig=grid.figure, left=True)
@@ -120,7 +118,7 @@ def plot_scores(out):
     grid.figure.subplots_adjust(left=0.02, right=0.93, top=0.84, bottom=0.17, wspace=0.08, hspace=0.3)
     grid.figure.supxlabel("score: right of the dotted line = flagged (5 false alarms per 100)", fontsize=6.5, x=0.475, y=0.01)
     handles = [plt.Line2D([], [], color=c, lw=3, alpha=0.6) for c in (TRU, OPP)]
-    grid.figure.legend(handles, ["own video", "opposite-action video"], ncol=2, frameon=False, loc="lower center",
+    grid.figure.legend(handles, ["original video", "opposite-action video"], ncol=2, frameon=False, loc="lower center",
                        bbox_to_anchor=(0.475, 0.93), handlelength=1.2, columnspacing=1.5, borderpad=0)
     save(grid.figure, out, "plot_scores")
 

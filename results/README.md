@@ -45,7 +45,7 @@ python results/paper_figures.py build/figures
 | --- | --- | --- |
 | 3 · Change in flag rate after refusal training | `plot_training` | [Point estimates and 95% intervals](data/training.csv) |
 | 4 · Forward and reversal score distributions | `plot_scores` | [Per-item scores](data/scores.csv) |
-| 5 · Detection versus false alarms for three checks | `plot_checks` | [Qwen2.5-VL curve](data/curves_qwen25.dat), [Qwen3-VL curve](data/curves_qwen3.dat) |
+| 5 · Detection versus false alarms for three checks | `plot_checks` | [Qwen2.5-VL curve](data/curves_qwen25.dat), [Qwen3-VL curve](data/curves_qwen3.dat), [PerceptionLM curve](data/curves_plm.dat) |
 
 Figure 3 compares RA-RFT to Qwen2.5-VL-7B. The flag rate rises 14.5 percentage points on language-model edits and 0.7 points on real opposite-action videos. Figure 4 estimates score densities and calculates the percentage above the plotted threshold. Figure 5 draws the supplied test-matched curves for budgets from 0 to 20 false alarms per 100 originals.
 

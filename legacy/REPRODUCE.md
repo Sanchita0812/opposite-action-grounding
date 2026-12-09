@@ -147,7 +147,7 @@ order. The viewers' answer files are not part of this repository.
   `vneg_view2_cases.json` and their verdicts) have no builder; they record what people saw.
 - `run_plm.py` ran in four versions (SHA-256 starting `b2407fbb`, `85283318`, `b4c063fa`, `71e96300`); this repository
   ships the last. Each run's manifest holds the hash of the version that wrote it.
-- The PerceptionLM gate and prompt-selection query lists (`plm_gate_queries.json`, `plm_select_queries.json`) were
+- The PerceptionLM gate and prompt-selection query lists (`plm_gate_queries.json`, `plm_select_queries.json`)
   were drawn with seeds 20261115 and 20261116 by code that was not kept; their hashes are in part 4.
 - RaTSG: the subset of the authors' I3D feature archive the run read (`i3d_needed.tar`) was cut by hand from
   `charades.rar`; its file list and hash are in part 4.

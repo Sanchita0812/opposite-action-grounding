@@ -12,8 +12,9 @@ authors:
   - family-names: Mahanta
     given-names: Shubhankar
 repository-code: "https://github.com/satwiksps/opposite-action-grounding"
+license: CC-BY-NC-4.0
 preferred-citation:
-  type: unpublished
+  type: conference-paper
   title: "Detecting Missing Expected Events in Temporal Grounding with Opposite-Action Videos"
   authors:
     - family-names: Puhan
@@ -24,3 +25,10 @@ preferred-citation:
       given-names: Satwik Sai Prakash
     - family-names: Mahanta
       given-names: Shubhankar
+  collection-title: "4th Workshop on Automated Spatial and Temporal Anomaly Detection (ASTAD), AAAI-27"
+  year: 2027
+  identifiers:
+    - type: other
+      value: "arXiv:2611.38002"
+      description: "arXiv preprint"
+  url: "https://arxiv.org/abs/2611.38002"

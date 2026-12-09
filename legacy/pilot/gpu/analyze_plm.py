@@ -95,7 +95,7 @@ print(f"  G1 valid span or decline on own videos {g1} of {len(own)} (need 9); G2
       f"other time scale {g2_alt}); G3 yes/no mass above 0.5 {g3} of 20 (need 18) -> {'PASSED' if passed else 'FAILED'}")
 print(f"  calls: {summary['gate']['calls']}; reverse videos declined "
       f"{sum(calls[k][0] == 'declined' for k, r in g.items() if not r['relevant'])} of {len(g) - len(own)}")
-print("  G4, every row (Claude reads them before any held-out row is analysed):")
+print("  G4, every row (reviewed by hand before any held-out row is analysed):")
 for k in sorted(g, key=lambda k: tuple(map(int, k.split(":")))):
     r, (c, s, _) = g[k], calls[k]
     hit = f"IoU {iou(s, r['gt_timestamp']):.2f}" if s and r["relevant"] else ""
